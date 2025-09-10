@@ -51,7 +51,8 @@ JLM_UNIT_TEST_REGISTER("jlm/llvm/opt/DeadNodeEliminationTests-RootRegion", RootR
 The macro at the end adds the function to the list of tests. Its name should consist of the path to the test file + `-` + the name of the test function. This is the name that gets printed if the test fails.
 
 ## What to put in the test
-TODO: Link to the writing RVSDG by hand page.
+This is up to you.
+If you are testing a pass or analysis that operates on RVSDG, see [[Writing RVSDG by hand in Unit Tests]].
 
 ## Running tests
 You can execute all tests in the codebase using `make check -j8`.
