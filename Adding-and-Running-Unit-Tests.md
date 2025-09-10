@@ -1,4 +1,4 @@
-In order to validate the behavior of program transformations and analyses, we write unit tests.
+In order to validate the behavior of the code in the compiler, we write unit tests.
 They are run with every pull request, preventing future changes from accidentally breaking working code.
 
 ## Adding unit test files
