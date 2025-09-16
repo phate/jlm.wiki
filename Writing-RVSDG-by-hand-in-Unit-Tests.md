@@ -7,9 +7,9 @@ First, see the page about [[Adding and Running Unit Tests]].
 
 Inside your unit test `.cpp` file, make sure you include the headers you need. A good starting point containing most of what you may need is:
 ```c++
-#include "test-operation.hpp"
-#include "test-registry.hpp"
-#include "test-types.hpp"
+#include <test-operation.hpp>
+#include <test-registry.hpp>
+#include <test-types.hpp>
 
 #include <jlm/llvm/ir/operators/delta.hpp>
 #include <jlm/llvm/ir/operators/lambda.hpp>
