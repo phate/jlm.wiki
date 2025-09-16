@@ -190,7 +190,7 @@ TODO. Use ControlType for the predicate. 1 means keep looping.
 In an RVSDG created from LLVM IR, the top level module consists of only lambda nodes (functions), delta nodes (global variables) and phi nodes (wrapper around mutually recursive functions and globals). All other types of nodes, such as theta, gamma and simple nodes, are inside lambda or delta nodes. If the test needs to emulate a genuine LLVM module, you can create lambda nodes and place your operations inside it.
 
 We will create RVSDG representing the following function:
-```
+```c
 int increment(int* p) {
     int oldValue = *p;
     int newValue = p + 1;
