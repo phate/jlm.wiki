@@ -10,7 +10,8 @@ Depending on how the build is configured, building will create (a subset of) the
  - `jlc` is a helper that acts as a drop-in replacement for other C compilers, and uses `clang` + `jlm-opt` under the hood.
  - `jlm-hls` takes LLVM IR and does High Level Synthesis (HLS) to produce hardware descriptions in Verilog.
 
-They will be located in `build-release` for release builds, and `build-debug` for debug builds.
+They will be located in `build-release/` for release builds, and `build-debug/` for debug builds.
+The folder `build/` is a symlink to whichever target was last configured.
 
 ### Tutorials
  - To get started with using `jlm-opt` to optimize C code / LLVM IR, see [[Tutorial: Running jlm-opt]].
