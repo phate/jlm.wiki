@@ -12,11 +12,12 @@ Depending on how the build is configured, building will create (a subset of) the
 
 They will be located in `build-release` for release builds, and `build-debug` for debug builds.
 
-TODO: Write examples of using `jlm-opt` here.
+### Tutorials
+ - To get started with using `jlm-opt` to optimize C code / LLVM IR, see [[Tutorial: Running jlm-opt]].
 
-### Running optimization passes
-The `jlm-opt` binary has a list of passes that can be printed using `jlm-opt --help`.
-Adding the passes to the invocation of `jlm-opt` causes them to be invoked on the program in the specified order.
+## Development
+ - For a guide on adding unit tests, see [[Adding and Running Unit Tests]].
+   - If you wish to write RVSDG by hand in a unit test, see [[Writing RVSDG by hand in Unit Tests]].
 
 ## See also
 We host [doxygen documentation](https://phate.github.io/jlm/namespaces.html), which is automatically built from the master branch. 
