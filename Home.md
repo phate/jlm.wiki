@@ -14,7 +14,7 @@ They will be located in `build-release/` for release builds, and `build-debug/` 
 The folder `build/` is a symlink to whichever target was last configured.
 
 ### Tutorials
- - To get started with using `jlm-opt` to optimize C code / LLVM IR, see [[Tutorial: Running jlm-opt]].
+ - To get started with using `jlm-opt` to optimize C code / LLVM IR, see [[Tutorial: Running jlm‐opt]].
 
 ## Development
  - For a guide on adding unit tests, see [[Adding and Running Unit Tests]].
