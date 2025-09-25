@@ -36,7 +36,7 @@ int main(int argc, char** argv) {
 ### Compiling C to LLVM IR
 With the C file ready, we can use `clang` 18 to convert it to LLVM IR.
 ```sh
-clang-18 -c tutorial.c -S -emit-llvm -Xclang -disable-O0-optnone -o tutorial.ll 
+clang-18 tutorial.c -S -emit-llvm -Xclang -disable-O0-optnone -o tutorial.ll 
 ```
 
 If the binary `clang-18` is not found, try instead using:
@@ -79,3 +79,34 @@ Again we use the `dot` output format to visualize:
 <img width="1128" height="1115" alt="image" src="https://github.com/user-attachments/assets/45a0510d-bb9f-445b-9901-2932045fafde" />
 
 As we can see, there is no longer a single memory state edge routed through everything.
+
+### Compiling and executing the final LLVM IR
+After using `jlm-opt` to optimize, the resulting LLVM IR can be turned into an object file using `clang -c`:
+```sh
+clang-18 -c tutorial-jlm.ll -o tutorial.o
+```
+If you specify flags like `-O2` here, it will enable optimizations in the backend, but not all the optimizations that would normally run when compiling C with `clang -O2`.
+
+The resulting `tutorial.o` can then be linked together with other object files and libraries using `clang` again.
+```
+clang-18 tutorial.o -o tutorial
+./tutorial # Prints sum: 285
+```
+
+### Running LLVM IR through LLVM's `mem2reg`
+jlm currently has some trouble converting local stack varables (alloca instructions) into virtual registers.
+To make `jlm-opt`'s job easier, we can process the LLVM IR with LLVM's `mem2reg` pass first.
+This can be done as follows:
+
+```sh
+clang-18 tutorial.c -S -emit-llvm -Xclang -disable-O0-optnone -o tutorial.ll
+opt-18 tutorial.ll -passes=mem2reg -S -o tutorial-m2r.ll
+jlm-opt tutorial-m2r.ll <OPTIMIZATIONS> -o tutorial-m2r-jlm.ll
+```
+
+Again, if the program `opt-18` is not found, try ``` `llvm-config-18 --bindir`/opt ```.
+
+The `jlm-opt` command can be customized to use whatever optimization sequence and output format you want.
+
+For example, using `--AAAndersenRegionAware --output-format=dot` yields:
+<img width="1864" height="561" alt="image" src="https://github.com/user-attachments/assets/e2cfcb82-9c38-4dcc-bf72-08647603c966" />
