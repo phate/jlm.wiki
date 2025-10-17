@@ -74,7 +74,7 @@ Imports can only be created on the top level `rvsdg::Graph`.
 The simplest import is a `rvsdg::GraphImport`:
 ```c++
 // Take in a 32 bit int called "x"
-const auto myInt = &rvsdg::GraphImport::Create(rvsdg, int32Type, "x");
+const auto myInt = &rvsdg::GraphImport::Create(graph, int32Type, "x");
 ```
 
 When working with LLVM modules, imports have two types. This is because values are not actually imported, only references to the value.
@@ -82,12 +82,12 @@ The first type is the type of the target, such as a 32 bit int. The second type 
 ```c++
 // Corresponds to the C code:
 //     extern int32_t global;
-const auto global = &GraphImport::Create(rvsdg, int32Type, pointerType, "global", linkage::external_linkage);
+const auto global = &GraphImport::Create(graph, int32Type, pointerType, "global", linkage::external_linkage);
 ```
 
 When importing functions, both the value type and the reference type are of the function type:
 ```c++
-const auto func = &GraphImport::Create(rvsdg, funcType, funcType, "func", linkage::external_linkage);
+const auto func = &GraphImport::Create(graph, funcType, funcType, "func", linkage::external_linkage);
 ```
 
 The `GraphImport` classes are subclasses of `rvsdg::Output`, and can thus be used as inputs to other nodes or as region results.
